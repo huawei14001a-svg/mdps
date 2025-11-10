@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TomTom + NocoDB + Geo Frost</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+<div id="map"></div>
+
+<!-- Навигатор с автозаполнением -->
+<div id="navigatorContainer">
+    <div id="navigatorForm">
+        <input type="text" id="navigatorInput" placeholder="Куда вы хотите поехать?">
+        <div id="navigatorSuggestions"></div>
+        <div class="navigator-buttons">
+            <button class="navigator-btn" id="navigatorCancel">Отмена</button>
+            <button class="navigator-btn primary" id="navigatorSearch">Поиск</button>
+        </div>
+    </div>
+</div>
+
+<div id="searchContainer">
+    <div id="searchForm">
+        <input type="text" id="markerIdSearch" placeholder="Искать по ID">
+        <button id="searchButton">Поиск</button>
+    </div>
+    <div id="searchResults"></div>
+</div>
+
+<div id="geoButton" class="frosted-card">
+    <img src="https://iimg.su/s/20/gm9WM5oxvBNSi8sDT6yoAlOz8gkprZHO28kRhkn6.png" alt="Аватар" class="user-image">
+    <div class="user-display"><b>Разрешить геолокацию</b></div>
+</div>
+
+<div id="navigatorButton" class="frosted-card">
+    <div class="user-display"><b>Навигатор</b></div>
+</div>
+
+<div id="addDpsButton">Добавить ДПС</div>
+
+<div id="dpsProximityAlert"></div>
+
+<div id="proximityNotification"></div>
+
+<div id="centerNotification">
+    <div class="notification-icon">
+        <img src="https://iimg.su/s/20/gAVLBWCxVnvIUMz9ynbUbanhNSZljD6AOKod42GV.gif" alt="Иконка уведомления" style="width: 40px; height: 40px; border-radius: 0%;">
+    </div>
+    <div class="notification-title" id="centerNotificationTitle">Уведомление</div>
+    <div class="notification-message" id="centerNotificationMessage"></div>
+    <button class="notification-close">Понятно</button>
+</div>
+
+<div id="markerPopup" class="marker-popup">
+    <div class="popup-icon">
+        <img src="https://iimg.su/s/20/gAVLBWCxVnvIUMz9ynbUbanhNSZljD6AOKod42GV.gif" alt="Иконка попапа" style="width: 40px; height: 40px; border-radius: 0%;">
+    </div>
+    <div class="popup-title" id="markerPopupTitle">ДПС</div>
+    <div class="popup-message" id="markerPopupMessage"></div>
+    <button class="popup-close">Понятно</button>
+</div>
+
+<div id="dpsConfirmPopup" class="dps-confirm-popup">
+    <div class="popup-title">Подтверждение ДПС</div>
+    <div class="confirm-count">Подтвердили: <span id="confirmCount">0</span> человек</div>
+    <div class="action-buttons">
+        <button class="action-btn confirm-btn" id="confirmHereBtn">Еще тут</button>
+        <button class="action-btn deny-btn" id="denyHereBtn">Уехали</button>
+    </div>
+</div>
+
+<div id="soundPermissionModal" style="display: none;">
+    <div class="sound-permission-card">
+        <h3>Звуковые уведомления</h3>
+        <p>Хотите получать звуковые уведомления при приближении к ДПС?</p>
+        <div class="sound-buttons">
+            <button class="sound-btn yes">ДА</button>
+            <button class="sound-btn no">НЕТ</button>
+        </div>
+    </div>
+</div>
+
+<div id="confirmDpsModal">
+    <div class="confirm-dps-card">
+        <h3>Добавить ДПС</h3>
+        <p>Вы уверены, что хотите отметить тут ДПС?</p>
+        <div class="confirm-buttons">
+            <button class="confirm-btn yes">ДА</button>
+            <button class="confirm-btn no">ОТМЕНА</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
